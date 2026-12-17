@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#250713">
+<title>ليان | حكاية وردة وحب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--rose:#ff315c;--pink:#ff9aaf;--wine:#3b071c;--cream:#fff1e8;--gold:#ffd68a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff7f5;font-family:'Tajawal',system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0%,#76213d 0,#3b0a22 42%,#170611 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#ffd4dc 1px,transparent 1px);background-size:27px 27px}
+.wrap{width:min(100%,650px);margin:auto;padding:22px 17px 40px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#ffdce2;margin-bottom:16px}
+.pill{border:1px solid #ff9aaf66;background:#ffffff0d;border-radius:30px;padding:7px 12px}
+h1{font-size:clamp(29px,8vw,43px);line-height:1.2;margin:10px 0 8px;font-weight:900;text-align:center}
+.sub{text-align:center;color:#ffdce2;line-height:1.8;margin:0 auto 22px;max-width:440px}
+.hero{position:relative;text-align:center;padding:20px 14px 22px;border:1px solid #ffb5c333;background:linear-gradient(145deg,#ffffff13,#ffffff05);border-radius:28px;box-shadow:0 18px 50px #08000766;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ff315c18;filter:blur(30px);top:-100px;left:-65px}
+.rose{font-size:72px;filter:drop-shadow(0 7px 16px #ff315c66);animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-7px)}}
+.progress{height:7px;border-radius:20px;background:#ffffff1a;margin:18px 0 8px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff9aaf,#ff315c,#ffd68a);border-radius:20px;transition:width .35s}
+.stage{display:none;margin-top:16px;padding:20px 16px;border-radius:25px;background:#fff8f20d;border:1px solid #ffb5c333;box-shadow:0 14px 35px #08000755}
+.stage.active{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+h2{font-size:23px;margin:0 0 7px;text-align:center}
+.desc{text-align:center;color:#ffdce2;line-height:1.7;margin:0 0 17px}
+.btn{border:0;border-radius:17px;padding:13px 20px;font:800 16px 'Tajawal';color:#3b071c;background:linear-gradient(135deg,#ffd6a0,#ff9eb2);box-shadow:0 7px 20px #ff315c33;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#ffffff14;color:#fff;border:1px solid #ffb5c355;box-shadow:none}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:390px;margin:15px auto}
+.tile{aspect-ratio:1;border:1px solid #ffb5c355;border-radius:16px;background:linear-gradient(145deg,#8c2346,#4c0b27);font-size:27px;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px #ffffff20;transition:.2s}
+.tile.open,.tile.matched{background:#fff0e8;color:#9c173e}
+.tile.matched{opacity:.75;cursor:default}
+.rosefield{height:230px;position:relative;border-radius:20px;background:linear-gradient(180deg,#ffffff0c,#ff315c12);border:1px dashed #ff9aaf66;overflow:hidden;touch-action:manipulation}
+.flower{position:absolute;border:0;background:none;font-size:35px;cursor:pointer;filter:drop-shadow(0 4px 8px #ff315c55);animation:float 2.8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(8deg)}}
+.choice{display:block;width:100%;text-align:right;margin:9px 0;padding:13px 15px;border:1px solid #ffb5c344;border-radius:15px;background:#ffffff0d;color:#fff;font:700 16px 'Tajawal';cursor:pointer}
+.choice.selected{background:#ff315c33;border-color:#ff9aaf}
+.heartline{font-size:25px;letter-spacing:5px;text-align:center;margin:12px}
+.bigheart{font-size:56px;display:inline-block;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.envelope{margin:15px auto 8px;width:min(100%,300px);height:180px;position:relative;border-radius:12px;background:linear-gradient(135deg,#ffb1bd,#e83b61);box-shadow:0 12px 35px #0005;cursor:pointer;display:grid;place-items:center;color:#6d102c;font-size:48px;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#d52b55 50%) left bottom/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#c91f4c 50%) right bottom/50% 100% no-repeat}
+.envelope span{z-index:1;background:#ffe6df;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;box-shadow:0 3px 10px #8b103655}
+.letter{display:none;text-align:right;color:#531027;background:linear-gradient(145deg,#fff7ed,#ffe5e4);padding:20px 17px;border-radius:18px;line-height:2;font-size:16px;white-space:pre-line;box-shadow:0 12px 35px #0005;margin-top:15px}
+.letter.show{display:block;animation:pop .5s}
+/* الختام التفاعلي: قلب ينبض، ظرف، رسالة، ثم وردة تتفتح */
+.final-heart-wrap{padding:20px 0 8px;text-align:center}
+.final-heart{width:118px;height:118px;border:0;background:radial-gradient(circle at 35% 28%,#ff9eae,#ed174b 55%,#8e082d);border-radius:50%;font-size:61px;color:white;box-shadow:0 0 25px #ff315c88,0 0 65px #ff315c44;animation:heartBeat 1.05s infinite;cursor:pointer}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}38%{transform:scale(1.17)}55%{transform:scale(1)}}
+.tap-caption{color:#ffdce2;margin:14px 0 4px;font-weight:800}
+#envelopeStep,#letterStep,#roseStep{display:none}
+#envelopeStep.show,#letterStep.show,#roseStep.show{display:block;animation:pop .65s ease}
+.envelope.opened{transform:rotateX(12deg) scale(1.03);filter:drop-shadow(0 0 18px #ff315c88)}
+.rose-scene{display:grid;place-items:center;min-height:260px;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 50% 80%,#a20d3b66,transparent 58%),linear-gradient(#160611,#31091b)}
+.rose-art{position:relative;width:190px;height:220px;transform:scale(0);transform-origin:50% 100%;opacity:0}
+.rose-scene.blooming .rose-art{animation:roseGrow 2.5s cubic-bezier(.18,.8,.25,1) forwards}
+@keyframes roseGrow{0%{transform:scale(0);opacity:0}65%{transform:scale(1.08);opacity:1}82%{transform:scale(.96)}100%{transform:scale(1);opacity:1}}
+.rose-stem{position:absolute;width:7px;height:125px;background:linear-gradient(90deg,#174c2c,#55a65c);left:92px;top:85px;border-radius:9px;transform:rotate(5deg);transform-origin:top}
+.rose-leaf{position:absolute;width:48px;height:22px;background:linear-gradient(135deg,#78bd70,#174c2c);border-radius:100% 0 100% 0;top:155px;left:99px;transform:rotate(-25deg)}
+.rose-bloom{position:absolute;left:48px;top:8px;width:96px;height:96px;transform:scale(0) rotate(-25deg);opacity:0;filter:drop-shadow(0 0 18px #ff315c)}
+.rose-scene.blooming .rose-bloom{animation:roseOpen 3.2s cubic-bezier(.2,.8,.2,1) 1.05s forwards}
+.rose-petal{position:absolute;left:31px;top:8px;width:38px;height:63px;border-radius:75% 75% 45% 45%;background:linear-gradient(135deg,#ff8297,#c90038 70%,#65001f);transform-origin:50% 88%;box-shadow:inset 3px 2px 8px #ffc1ca66}
+.rose-petal:nth-child(1){transform:rotate(0deg) translateY(-8px)}.rose-petal:nth-child(2){transform:rotate(45deg) translateY(-8px)}.rose-petal:nth-child(3){transform:rotate(90deg) translateY(-8px)}.rose-petal:nth-child(4){transform:rotate(135deg) translateY(-8px)}.rose-petal:nth-child(5){transform:rotate(180deg) translateY(-8px)}.rose-petal:nth-child(6){transform:rotate(225deg) translateY(-8px)}.rose-petal:nth-child(7){transform:rotate(270deg) translateY(-8px)}.rose-petal:nth-child(8){transform:rotate(315deg) translateY(-8px)}
+@keyframes roseOpen{0%{transform:scale(.08) rotate(-25deg);opacity:.15}55%{transform:scale(.78) rotate(8deg);opacity:1}78%{transform:scale(1.12) rotate(-4deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+.search-final{width:min(100%,390px);margin:20px auto 0;padding:13px 17px;border:2px solid #ff456b;border-radius:50px;display:flex;align-items:center;gap:13px;color:#ffdce2;box-shadow:0 0 20px #ff315c88,inset 0 0 15px #ff315c22;direction:ltr;font:800 24px Georgia,serif;animation:searchGlow 2s infinite alternate}
+@keyframes searchGlow{to{box-shadow:0 0 35px #ff315cbb,inset 0 0 20px #ff315c44}}
+.search-final .search-icon{font:26px Arial;color:#ff8ca3;border-right:1px solid #ff7890;padding-right:13px}
+.rose-caption{color:#ffdce2;line-height:1.9;margin:12px auto}
+.letter .sign{text-align:center;font-weight:900;color:#bd1f4b;margin-top:15px}
+footer{text-align:center;color:#ffcbd5;font-size:12px;margin:20px 0 0}
+.spark{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media(max-width:380px){.grid{gap:6px}.tile{font-size:23px}.stage{padding:17px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span class="pill">🌹 LAYAN'S DAY</span><span class="pill" id="stepLabel">المرحلة ١ من ٥</span></div>
+ <section class="hero">
+  <div class="rose">🌹</div>
+  <h1>حكاية وردة وحب</h1>
+  <p class="sub">جهزت لك رحلة صغيرة… فيها لعب وورد ومفاجآت، وكل مرحلة تقربك من رسالتي الأخيرة لكِ ❤️</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="center" style="font-size:12px;color:#ffdce2" id="progressText">خلينا نبدأ الحكاية</div>
+ </section>
+
+ <section class="stage active" id="s1">
+  <h2>🌹 اجمعي باقة الورد</h2>
+  <p class="desc">اضغطي على ٧ ورود حمراء متفرقة عشان تكتمل أول مفاجأة.</p>
+  <div class="heartline" id="roseCount">🌹 ٠ / ٧</div>
+  <div class="rosefield" id="roseField"></div>
+  <p class="center"><button class="btn" id="next1" disabled>كمّلي المفاجأة</button></p>
+ </section>
+
+ <section class="stage" id="s2">
+  <h2>💌 لعبة الذاكرة</h2>
+  <p class="desc">طابقي كل قلب مع شبيهه. كل زوج تلقينه هو ذكرى حلوة تستاهل تبقى.</p>
+  <div class="grid" id="memoryGrid"></div>
+  <p class="center" id="memoryStatus" style="color:#ffdce2">باقي ٤ أزواج</p>
+  <p class="center"><button class="btn" id="next2" disabled>إلى المرحلة التالية</button></p>
+ </section>
+
+ <section class="stage" id="s3">
+  <h2>💗 اختاري أمنية</h2>
+  <p class="desc">لو عندك أمنية وحدة للسنة الجديدة، وش تختارين؟</p>
+  <button class="choice">أيام مليانة ضحك وراحة بال 🌸</button>
+  <button class="choice">تحقيق كل أمنية في خاطري ✨</button>
+  <button class="choice">مفاجآت حلوة وذكريات ما تنسى 🎀</button>
+  <button class="choice">كل اللي فوق وأكثر ❤️</button>
+  <p class="center" id="wishFeedback" style="color:#ffdce2;min-height:24px"></p>
+  <p class="center"><button class="btn" id="next3" disabled>ثبتي الأمنية</button></p>
+ </section>
+
+ <section class="stage" id="s4">
+  <h2>❤️ اختبار سرعة القلب</h2>
+  <p class="desc">اضغطي على القلب ١٠ مرات قبل ما ينتهي الوقت… ورينا سرعتك!</p>
+  <div class="center"><div class="bigheart" id="tapHeart">💗</div><div style="font-size:18px;font-weight:800;margin:8px" id="tapCount">٠ / ١٠</div><div id="timer" style="color:#ffdce2">الوقت: ١٥ ثانية</div></div>
+  <p class="center"><button class="btn" id="startTap">ابدئي التحدي</button></p>
+  <p class="center"><button class="btn" id="next4" disabled>افتحي آخر مفاجأة</button></p>
+ </section>
+
+ <section class="stage" id="s5">
+  <h2>🎁 وصلتِ للمفاجأة الأخيرة</h2>
+  <p class="desc">كل هاللعب كان طريق لشي واحد… رسالة كتبتها لك من قلبي. اضغطي على الظرف وافتحيها.</p>
+  <div class="final-heart-wrap" id="heartStep">
+    <button class="final-heart" id="finalHeart" type="button" aria-label="اضغطي على القلب">♥</button>
+    <div class="tap-caption">اضغطي على قلبي يا ليان</div>
+  </div>
+  <div id="envelopeStep">
+    <p class="desc">وصلتك رسالة مخبأة داخل هذا الظرف… افتحيها يا ليان 💌</p>
+    <div class="envelope" id="openLetter"><span>💌</span></div>
+  </div>
+  <div id="letterStep">
+  <div class="letter" id="letter">
+حبيت أكون أول شخص يقول لك إنك أجمل أقداري وأحلى شيء صار في حياتي وإن وجودك معي من النعم اللي أحمد ربي عليها كل يوم
+
+كل عام وأنت بخير يا ليان وكل عام وأنت أقرب لقلبي من كل شيء وكل عام وأنت فرحتي اللي ما تشبه أي فرحة وأجمل تفاصيل أيامي
+
+أتمنى لك سنة جديدة مليانة بالسعادة والضحكات وتحقيق كل الأمنيات أتمنى أيامك تكون على قد جمال قلبك وأحلى من كل اللي تتمنينه وأتمنى ربي يبعد عنك كل حزن ويكتب لك من الفرح أضعاف اللي تتمنينه
+
+أنت مو مجرد شخص مر في حياتي أنت حكاية حلوة أتمنى ما تنتهي وشعور جميل ما أبي أفقده ووجود أتمنى يبقى معي في كل أعوامي يمكن ما أعرف أوصف لك مكانتك بالكلام مهما حاولت لكن أعرف إنك صرت تعنين لي أكثر مما تتخيلين
+
+أحب تفاصيلك الصغيرة قبل الكبيرة أحب صوتك وضحكتك وطريقتك وكلامك وأحب حتى الأشياء اللي يمكن أنت ما تنتبهين لها لكنها عندي تعني الكثير وكل تفصيلة فيك لها مكان مختلف بقلبي
+
+وإذا سألتيني وش أتمنى في كل سنة جديدة بقول لك أتمنى أشوفك بخير وأسمع ضحكتك وأشوفك تحققين كل اللي تتمنينه وأكون من الأشخاص اللي يضيفون لحياتك فرح وراحة وأكون موجود في أيامك الحلوة قبل أي شيء
+
+وأبيك تعرفين إنك مو شخص عادي بالنسبة لي وإن كل لحظة حلوة جمعتني فيك لها مكان بذاكرتي وإن مهما حاولت أوصف لك قد إيش أحب وجودك بحياتي بيبقى الكلام أقل من الشعور اللي بداخلي
+
+الله يجعل كل أعوامك أجمل مما تمنيت ويحقق لك أمنياتك وحدة وحدة ويحفظ لك قلبك من كل ضيقة ويجعل السعادة رفيقة دربك مهما تغيرت الأيام
+
+كل عام وأنت حبيبتي وكل عام وأنت أجمل صدفة وأحلى نصيب وكل عام وأنا أختارك من بين كل الناس ولو رجع فيني العمر ألف مرة لاخترت وجودك في كل مرة
+
+أحبك بعدد الأيام اللي مضت وبعدد الأيام اللي جاية وبكل شعور حلو عجزت أوصفه لك بالكلام
+   <div class="sign">عيد ميلاد سعيد يا أجمل أقداري ❤️🌹</div>
+  </div>
+  <p class="center"><button class="btn" id="toRose" type="button" style="margin-top:14px">افتحي وردتك الحمراء 🌹</button></p>
+  </div>
+  <div id="roseStep">
+    <h2>وردة لكِ يا ليان ❤️</h2>
+    <p class="desc">مثل ما تتفتح الوردة… أتمنى أيامك كلها تتفتح فرح وسعادة.</p>
+    <div class="rose-scene">
+      <div class="rose-art">
+        <div class="rose-stem"></div><div class="rose-leaf"></div>
+        <div class="rose-bloom"><i class="rose-petal"></i><i class="rose-petal"></i><i class="rose-petal"></i><i class="rose-petal"></i><i class="rose-petal"></i><i class="rose-petal"></i><i class="rose-petal"></i><i class="rose-petal"></i></div>
+      </div>
+    </div>
+    <div class="search-final"><span class="search-icon">⌕</span><span id="typedName"></span><span>♡</span></div>
+    <p class="rose-caption">LAYAN · MY LOVE<br>عيد ميلاد سعيد يا أجمل أقداري ❤️🌹</p>
+  </div>
+  <p class="center" id="endNote" style="color:#ffdce2;display:none">أتمنى تكون هذي المفاجأة رسمت ابتسامة على وجهك 🌹</p>
+ </section>
+ <footer>صُنعت بكل حب من أجلك يا ليان ❤️</footer>
+</div>
+<script>
+const total=5;let current=1;
+const arabic=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function update(){document.getElementById('stepLabel').textContent=`المرحلة ${arabic(current)} من ${arabic(total)}`;document.getElementById('bar').style.width=((current-1)/total*100)+'%';document.getElementById('progressText').textContent=current===5?'باقي خطوة وتوصلين للرسالة 💌':`أنهي المرحلة ${arabic(current)} عشان تفتح اللي بعدها`;}
+function go(n){document.getElementById('s'+current).classList.remove('active');current=n;document.getElementById('s'+current).classList.add('active');update();window.scrollTo({top:0,behavior:'smooth'});if(n===5)document.getElementById('bar').style.width='100%';}
+update();
+let roses=0;const field=document.getElementById('roseField');
+for(let i=0;i<12;i++){let b=document.createElement('button');b.className='flower';b.textContent='🌹';b.style.left=(4+Math.random()*82)+'%';b.style.top=(5+Math.random()*72)+'%';b.style.animationDelay=(Math.random()*2)+'s';b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.style.opacity='.15';b.style.transform='scale(.5)';roses++;document.getElementById('roseCount').textContent='🌹 '+arabic(roses)+' / ٧';if(roses>=7){document.getElementById('next1').disabled=false;document.getElementById('roseCount').textContent='💐 اكتملت باقتك!';}};field.appendChild(b);}
+document.getElementById('next1').onclick=()=>go(2);
+let symbols=['🌹','💗','🎂','🎀','🌹','💗','🎂','🎀'];symbols.sort(()=>Math.random()-.5);let first=null,lock=false,matches=0;
+symbols.forEach((s,i)=>{let b=document.createElement('button');b.className='tile';b.textContent='?';b.dataset.symbol=s;b.onclick=()=>{if(lock||b.classList.contains('open')||b.classList.contains('matched'))return;b.classList.add('open');b.textContent=s;if(!first){first=b;return;}if(first.dataset.symbol===b.dataset.symbol){first.classList.add('matched');b.classList.add('matched');first=null;matches++;document.getElementById('memoryStatus').textContent='باقي '+arabic(4-matches)+' أزواج';if(matches===4){document.getElementById('memoryStatus').textContent='أبدعتِ! ذاكرتك قوية 💗';document.getElementById('next2').disabled=false;}}else{lock=true;let prev=first;first=null;setTimeout(()=>{prev.classList.remove('open');b.classList.remove('open');prev.textContent='?';b.textContent='?';lock=false;},750);}};document.getElementById('memoryGrid').appendChild(b);});
+document.getElementById('next2').onclick=()=>go(3);
+document.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');document.getElementById('wishFeedback').textContent='اختيار جميل… تستاهلين كل الأمنيات الحلوة ❤️';document.getElementById('next3').disabled=false;});
+document.getElementById('next3').onclick=()=>go(4);
+let taps=0,time=15,tick=null,started=false;
+const tapHeart=document.getElementById('tapHeart');
+function tap(){if(!started)return;taps++;document.getElementById('tapCount').textContent=arabic(taps)+' / ١٠';tapHeart.textContent=['💗','💖','❤️','💕'][taps%4];if(taps>=10){started=false;clearInterval(tick);document.getElementById('timer').textContent='فزتِ بالتحدي! قلبك سريع 💞';document.getElementById('next4').disabled=false;}}
+tapHeart.addEventListener('click',tap);
+document.getElementById('startTap').onclick=()=>{if(started)return;started=true;taps=0;time=15;document.getElementById('tapCount').textContent='٠ / ١٠';document.getElementById('timer').textContent='الوقت: ١٥ ثانية';tick=setInterval(()=>{time--;document.getElementById('timer').textContent='الوقت: '+arabic(time)+' ثانية';if(time<=0){clearInterval(tick);started=false;document.getElementById('timer').textContent='انتهى الوقت! جربي مرة ثانية';}},1000);};
+document.getElementById('next4').onclick=()=>go(5);
+document.getElementById('finalHeart').onclick=()=>{
+ document.getElementById('heartStep').style.display='none';
+ document.getElementById('envelopeStep').classList.add('show');
+ for(let i=0;i<16;i++)setTimeout(confetti,i*55);
+};
+document.getElementById('openLetter').onclick=()=>{
+ document.getElementById('openLetter').classList.add('opened');
+ document.getElementById('letterStep').classList.add('show');
+ document.getElementById('letter').classList.add('show');
+ document.getElementById('openLetter').style.display='none';
+ document.getElementById('progressText').textContent='رسالة من القلب… ❤️';
+};
+document.getElementById('toRose').onclick=()=>{
+ document.getElementById('letterStep').style.display='none';
+ document.getElementById('roseStep').classList.add('show');
+ document.querySelector('.rose-scene').classList.remove('blooming');
+ void document.querySelector('.rose-scene').offsetWidth;
+ document.querySelector('.rose-scene').classList.add('blooming');
+ document.getElementById('progressText').textContent='وصلتِ لنهاية الحكاية ❤️';
+ const name='LAYAN';let i=0;const target=document.getElementById('typedName');target.textContent='';
+ const timer=setInterval(()=>{target.textContent+=name[i++]||'';if(i>=name.length)clearInterval(timer);},260);
+ document.getElementById('endNote').style.display='block';
+ for(let i=0;i<55;i++)setTimeout(confetti,i*42);
+};
+function confetti(){let e=document.createElement('div');e.className='spark';e.textContent=['🌹','❤️','✨','💗'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(16+Math.random()*17)+'px';e.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6500);}
+</script>
+</body>
+</html>
